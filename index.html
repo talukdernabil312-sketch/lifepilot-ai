@@ -63,7 +63,13 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
   <button data-page="tasks">✓ &nbsp; My Tasks</button>
   <button data-page="expenses">◈ &nbsp; Expense Tracker</button>
  </nav></div>
- <div><div class="navlabel">ACCOUNT</div><nav class="nav"><button data-page="settings">⚙ &nbsp; Settings</button></nav></div>
+ <div>
+ <div class="navlabel">ACCOUNT</div>
+ <nav class="nav">
+  <button data-page="settings">⚙ &nbsp; Settings</button>
+  <button data-page="account">👤 &nbsp; Login / Sign Up</button>
+ </nav>
+ </div>
  <div class="sidebottom"><strong>LifePilot Pro ✦</strong><p>More room for your goals. Premium features are coming soon.</p><button onclick="notify('Payment is not connected yet.')">Explore Pro ↗</button></div>
 </aside>
 <main class="main">
@@ -240,7 +246,7 @@ notify("Your study roadmap is ready!");
  }
 </script>
  <script>
-const SUPABASE_URL = "https://zwbqfukqmhedhdbynlpr.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://zwbqfukqmhedhdbynlpr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Z5MiGIxPqmq2ZXFwFY1ssg_ytPi-VVa";
 
 const supabaseClient = window.supabase.createClient(
