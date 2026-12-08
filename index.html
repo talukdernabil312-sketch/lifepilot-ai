@@ -166,6 +166,13 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+ const SUPABASE_URL = "https://zwbqfukqmhedhdbynlpr.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_Z5MiGIxPqmq2ZXFwFY1ssg_ytPi-VVa";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);Welcome to Gboard clipboard, any text that you copy will be saved here.
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("lp_"+key))??fallback}catch{return fallback}};
 const save=(key,value)=>localStorage.setItem("lp_"+key,JSON.stringify(value));
 let tasks=read("tasks",[]),studies=read("studies",[]),expenses=read("expenses",[]),profile=read("profile",{name:""});
