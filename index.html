@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#101827">
+ <meta name="description" content="LifePilot AI - your personal planning and productivity workspace.">
+ <title>LifePilot AI | Your Everyday Copilot</title>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="LifePilot AI - your personal planning and productivity workspace.">
-<title>LifePilot AI | Your Everyday Copilot</title>
 <style>
 :root{--bg:#f4f6fb;--white:#fff;--ink:#172033;--muted:#718096;--blue:#5968ed;--nav:#101827;--line:#e7ebf2;--shadow:0 8px 28px #1720330b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}
@@ -63,19 +63,15 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
   <button data-page="tasks">✓ &nbsp; My Tasks</button>
   <button data-page="expenses">◈ &nbsp; Expense Tracker</button>
  </nav></div>
- <div>
- <div class="navlabel">ACCOUNT</div>
- <nav class="nav">
+ <div><div class="navlabel">ACCOUNT</div><nav class="nav">
   <button data-page="settings">⚙ &nbsp; Settings</button>
   <button data-page="account">👤 &nbsp; Login / Sign Up</button>
- </nav>
- </div>
+ </nav></div>
  <div class="sidebottom"><strong>LifePilot Pro ✦</strong><p>More room for your goals. Premium features are coming soon.</p><button onclick="notify('Payment is not connected yet.')">Explore Pro ↗</button></div>
 </aside>
 <main class="main">
 <header class="topbar"><div><button onclick="toggleMenu()">☰</button> <span class="crumb">Workspace / <b id="crumb">Overview</b></span></div><div><button onclick="toggleLanguage()" id="languageButton">বাংলা</button></div></header>
 <div class="content">
-
 <section class="page active" id="page-overview">
  <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1 id="greeting">Good day. Make today count.</h1><p class="sub">A clearer plan for your studies, career and everyday life.</p></div><button class="primary" onclick="go('tasks')">＋ Add a task</button></div>
  <div class="stats">
@@ -92,10 +88,8 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
    <button class="quick" onclick="go('expenses')">💳<b>Track expenses</b><small>Understand your spending</small></button>
   </div></div>
   <div class="card"><div class="cardhead"><h3>Today's Focus</h3><span class="tag" id="focusCount">0 tasks</span></div><div id="todayTasks" class="muted">No tasks yet.</div><div class="progress"><span id="taskProgress"></span></div><p class="muted" id="progressText">0% completed</p></div>
- </div>
- <div class="footer">LifePilot AI · Your goals, in one place.</div>
+ </div><div class="footer">LifePilot AI · Your goals, in one place.</div>
 </section>
-
 <section class="page" id="page-study">
  <div class="welcome"><div><div class="eyebrow">LEARN WITH INTENTION</div><h1>Study Planner</h1><p class="sub">Turn your learning goals into a practical routine.</p></div></div>
  <div class="panel"><h2>Create a study plan</h2><p>Enter your learning goal and preferences.</p>
@@ -105,10 +99,8 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
    <div class="field"><label>Current level</label><select id="studyLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
    <div class="field"><label>Duration</label><select id="studyDuration"><option>2 weeks</option><option selected>4 weeks</option><option>8 weeks</option><option>12 weeks</option></select></div>
   </div><button class="primary" onclick="makeStudy()">Generate Study Plan ✦</button><div id="studyResult"></div>
- </div>
- <div class="panel"><h2>Saved study plans</h2><div id="savedStudies" class="empty">No plans yet.</div></div>
+ </div><div class="panel"><h2>Saved study plans</h2><div id="savedStudies" class="empty">No plans yet.</div></div>
 </section>
-
 <section class="page" id="page-career">
  <div class="welcome"><div><div class="eyebrow">DESIGN YOUR NEXT MOVE</div><h1>Career Planner</h1><p class="sub">Build a roadmap for your future career.</p></div></div>
  <div class="panel"><h2>Build your career roadmap</h2><p>Tell us where you want to go.</p>
@@ -120,7 +112,6 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
   </div><button class="primary" onclick="makeCareer()">Create Career Roadmap ✦</button><div id="careerResult"></div>
  </div>
 </section>
-
 <section class="page" id="page-cv">
  <div class="welcome"><div><div class="eyebrow">YOUR PROFESSIONAL PROFILE</div><h1>CV Builder</h1><p class="sub">Create a clean professional CV draft.</p></div></div>
  <div class="panel"><h2>Your information</h2><p>Use accurate information and review your CV before sharing it.</p>
@@ -135,16 +126,14 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
   </div><button class="primary" onclick="makeCV()">Generate CV</button> <button class="secondary" onclick="printCV()">Print / Save PDF</button><div id="cvResult"></div>
  </div>
 </section>
-
 <section class="page" id="page-tasks">
  <div class="welcome"><div><div class="eyebrow">SMALL STEPS, REAL PROGRESS</div><h1>My Tasks</h1><p class="sub">Organize your daily priorities.</p></div></div>
  <div class="panel"><h2>Add a task</h2><div class="formgrid">
   <div class="field"><label>Task name</label><input id="taskInput" placeholder="What needs to get done?"></div>
   <div class="field"><label>Category</label><select id="taskCategory"><option>Personal</option><option>Study</option><option>Career</option><option>Business</option></select></div>
  </div><button class="primary" onclick="addTask()">＋ Add task</button></div>
- <div class="panel"><div class="cardhead"><h2>Your task list</h2><span class="muted" id="taskTotal">0 items</span></div><div id="allTasks" class="empty">No tasks yet.</div></div>
+ <div class="panel"><div class="cardhead"><h2>Your task list</h2><span class="muted" id="taskTotal">0 items</span></div><div id="allTasks" class="empty">No tasks yet. Add your first task above.</div></div>
 </section>
-
 <section class="page" id="page-expenses">
  <div class="welcome"><div><div class="eyebrow">MAKE YOUR MONEY VISIBLE</div><h1>Expense Tracker</h1><p class="sub">Track your personal spending in Bangladeshi Taka.</p></div></div>
  <div class="panel"><h2>Record an expense</h2><div class="formgrid">
@@ -155,46 +144,25 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
  </div><button class="primary" onclick="addExpense()">＋ Save expense</button></div>
  <div class="panel"><div class="cardhead"><h2>Spending history</h2><strong id="expenseTotal">৳0</strong></div><div id="expenseList" class="empty">No expenses recorded yet.</div></div>
 </section>
-
 <section class="page" id="page-settings">
  <div class="welcome"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Settings</h1><p class="sub">Manage your local workspace preferences.</p></div></div>
  <div class="panel"><h2>Workspace profile</h2><p>This prototype stores information in this browser only.</p>
   <div class="field"><label>Display name</label><input id="profileName" placeholder="Your name"></div><br><button class="primary" onclick="saveProfile()">Save profile</button>
-  <div class="notice">Cloud sync, secure login, privacy controls and live AI must be connected before public launch. Do not store passwords, bank details or sensitive information here.</div>
+  <div class="notice">Cloud sync is not connected yet. Do not store passwords, bank details or sensitive information here.</div>
  </div>
- <div class="panel"><h2>About LifePilot AI</h2><p>LifePilot AI is a productivity and planning prototype. It is not yet connected to live AI, cloud accounts or payment processing.</p><span class="tag">Prototype · Version 1.0</span></div>
+ <div class="panel"><h2>About LifePilot AI</h2><p>LifePilot AI is a productivity and planning prototype. It is not yet connected to live AI, cloud sync or payment processing.</p><span class="tag">Prototype · Version 1.0</span></div>
 </section>
- <section class="page" id="page-account">
- <div class="welcome">
-  <div>
-   <div class="eyebrow">YOUR ACCOUNT</div>
-   <h1>Login / Sign Up</h1>
-   <p class="sub">Access your LifePilot AI workspace.</p>
-  </div>
- </div>
-
- <div class="panel">
-  <h2>Create your account</h2>
-  <div class="field">
-   <label>Email address</label>
-   <input type="email" id="authEmail" placeholder="Enter your email">
-  </div>
-  <div class="field">
-   <label>Password</label>
-   <input type="password" id="authPassword" placeholder="At least 6 characters">
-  </div>
-  <br>
-  <button class="primary" onclick="signUp()">Sign Up</button>
-  <button onclick="signIn()">Login</button>
-  <button onclick="signOut()">Logout</button>
+<section class="page" id="page-account">
+ <div class="welcome"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Login / Sign Up</h1><p class="sub">Access your LifePilot AI workspace.</p></div></div>
+ <div class="panel"><h2>Create your account</h2>
+  <div class="field"><label>Email address</label><input type="email" id="authEmail" placeholder="Enter your email"></div>
+  <div class="field"><label>Password</label><input type="password" id="authPassword" placeholder="At least 6 characters"></div><br>
+  <button class="primary" onclick="signUp()">Sign Up</button> <button class="secondary" onclick="signIn()">Login</button> <button class="secondary" onclick="signOut()">Logout</button>
   <p id="authMessage" class="notice">Create an account or login to continue.</p>
  </div>
- </section>
-</div>
-</main>
-</div>
+</section>
+</div></main></div>
 <div id="toast" class="toast" hidden></div>
-
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -202,132 +170,49 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("lp_"+key
 const save=(key,value)=>localStorage.setItem("lp_"+key,JSON.stringify(value));
 let tasks=read("tasks",[]),studies=read("studies",[]),expenses=read("expenses",[]),profile=read("profile",{name:""});
 let language=read("language","en"),lastCV="";
-
-function notify(message){
- const box=$("toast");box.textContent=message;box.hidden=false;
- clearTimeout(window.lifePilotToast);window.lifePilotToast=setTimeout(()=>box.hidden=true,2600);
-}
+function notify(message){const box=$("toast");box.textContent=message;box.hidden=false;clearTimeout(window.lifePilotToast);window.lifePilotToast=setTimeout(()=>box.hidden=true,2600)}
 function toggleMenu(){$("sidebar").classList.toggle("open")}
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const target=$("page-"+page);if(target)target.classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("crumb").textContent=page.charAt(0).toUpperCase()+page.slice(1);
- $("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
-}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const target=$("page-"+page);if(target)target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=page.charAt(0).toUpperCase()+page.slice(1);$("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button[data-page]").forEach(button=>button.addEventListener("click",()=>go(button.dataset.page)));
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function taskMarkup(task,index){
- return `<div class="taskrow ${task.done?"done":""}">
- <input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${index})" aria-label="Complete task">
- <span class="tasktext">${safe(task.name)}</span><span class="tag">${safe(task.category)}</span>
- <button class="delete" onclick="deleteTask(${index})" aria-label="Delete task">✕</button></div>`;
-}
+function safe(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function taskMarkup(task,index){return `<div class="taskrow ${task.done?"done":""}"><input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${index})" aria-label="Complete task"><span class="tasktext">${safe(task.name)}</span><span class="tag">${safe(task.category)}</span><button class="delete" onclick="deleteTask(${index})" aria-label="Delete task">✕</button></div>`}
 function render(){
- const done=tasks.filter(t=>t.done).length,open=tasks.length-done;
- $("completedStat").textContent=done;$("openStat").textContent=open;
- $("studyStat").textContent=studies.length;
- const total=expenses.reduce((sum,item)=>sum+Number(item.amount||0),0);
- $("expenseStat").textContent="৳"+total.toLocaleString("en-BD");
- $("expenseTotal").textContent="৳"+total.toLocaleString("en-BD");
- $("focusCount").textContent=tasks.length+" tasks";
- const percent=tasks.length?Math.round(done/tasks.length*100):0;
- $("taskProgress").style.width=percent+"%";$("progressText").textContent=percent+"% completed";
+ const done=tasks.filter(t=>t.done).length,open=tasks.length-done;$("completedStat").textContent=done;$("openStat").textContent=open;$("studyStat").textContent=studies.length;
+ const total=expenses.reduce((sum,item)=>sum+Number(item.amount||0),0);$("expenseStat").textContent="৳"+total.toLocaleString("en-BD");$("expenseTotal").textContent="৳"+total.toLocaleString("en-BD");$("focusCount").textContent=tasks.length+" tasks";
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;$("taskProgress").style.width=percent+"%";$("progressText").textContent=percent+"% completed";
  $("todayTasks").innerHTML=tasks.slice(0,4).map(taskMarkup).join("")||'<div class="empty">Your task list is clear. Add one small goal.</div>';
- $("allTasks").innerHTML=tasks.map(taskMarkup).join("")||'<div class="empty">No tasks yet. Add your first task above.</div>';
- $("taskTotal").textContent=tasks.length+" items";
+ $("allTasks").innerHTML=tasks.map(taskMarkup).join("")||'<div class="empty">No tasks yet. Add your first task above.</div>';$("taskTotal").textContent=tasks.length+" items";
  $("savedStudies").innerHTML=studies.map((s,i)=>`<div class="listrow"><div style="flex:1"><strong>${safe(s.goal)}</strong><div class="muted">${safe(s.duration)} · ${safe(s.time)} · ${safe(s.level)}</div></div><button class="delete" onclick="deleteStudy(${i})">Delete</button></div>`).join("")||'<div class="empty">No plans yet.</div>';
  $("expenseList").innerHTML=expenses.map((e,i)=>`<div class="listrow"><div style="flex:1"><strong>${safe(e.name)}</strong><div class="muted">${safe(e.category)} · ${safe(e.date)}</div></div><strong>৳${Number(e.amount).toLocaleString("en-BD")}</strong><button class="delete" onclick="deleteExpense(${i})">✕</button></div>`).join("")||'<div class="empty">No expenses recorded yet.</div>';
 }
-function addTask(){
- const name=$("taskInput").value.trim();if(!name)return notify("Please enter a task name.");
- tasks.unshift({name,category:$("taskCategory").value,done:false});
- save("tasks",tasks);$("taskInput").value="";render();notify("Task added successfully.");
-}
-function toggleTask(index){tasks[index].done=!tasks[index].done;save("tasks",tasks);render()}
-function deleteTask(index){tasks.splice(index,1);save("tasks",tasks);render();notify("Task deleted.")}
-function makeStudy(){
- const goal=$("studyGoal").value.trim();if(!goal)return notify("Please enter a learning goal.");
- const plan={goal,time:$("studyTime").value,level:$("studyLevel").value,duration:$("studyDuration").value,date:new Date().toLocaleDateString()};
- studies.unshift(plan);save("studies",studies);render();
-
-const text = `YOUR STUDY ROADMAP
-
-Goal: ${goal}
-Level: ${plan.level}
-Daily time: ${plan.time}
-Duration: ${plan.duration}
-
-WEEK 1 — Learn the fundamentals.
-WEEK 2 — Practice with real examples.
-WEEK 3 — Build a small project.
-WEEK 4 — Review and improve your skills.
-
-Stay consistent and track your progress every day.`;
-
-notify("Your study roadmap is ready!");
- }
+ render();
 </script>
- <script>
-const SUPABASE_URL = "https://zwbqfukqmhedhdbynlpr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z5MiGIxPqmq2ZXFwFY1ssg_ytPi-VVa";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-  async function signUp() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
-
-  if (!email || !password) {
-    message.textContent = "Please enter email and password.";
-    return;
-  }
-
-  if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    message.textContent = data.session
-      ? "Account created successfully!"
-      : "Account created! Please check your email to verify your account.";
-  }
+<script>
+const SUPABASE_URL="https://zwbqfukqmhedhdbynlpr.supabase.co";
+const SUPABASE_KEY="sb_publishable_Z5MiGIxPqmq2ZXFwFY1ssg_ytPi-VVa";
+let supabaseClient=null;
+if(window.supabase&&window.supabase.createClient){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
+function authMessage(text){const el=document.getElementById("authMessage");if(el)el.textContent=text;}
+async function signUp(){
+ if(!supabaseClient)return authMessage("Supabase library could not load. Refresh the page and try again.");
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password)return authMessage("Please enter email and password.");
+ if(password.length<6)return authMessage("Password must be at least 6 characters.");
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ authMessage(error?error.message:(data.session?"Account created successfully!":"Account created! Please check your email to verify your account."));
 }
-
-async function signIn() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Login successful!";
+async function signIn(){
+ if(!supabaseClient)return authMessage("Supabase library could not load. Refresh the page and try again.");
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password)return authMessage("Please enter email and password.");
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+ authMessage(error?error.message:"Login successful!");
 }
-
-async function signOut() {
-  const { error } = await supabaseClient.auth.signOut();
-  document.getElementById("authMessage").textContent =
-    error ? error.message : "Logged out successfully.";
+async function signOut(){
+ if(!supabaseClient)return authMessage("Supabase library could not load. Refresh the page and try again.");
+ const {error}=await supabaseClient.auth.signOut();authMessage(error?error.message:"Logged out successfully.");
 }
- </script>
+</script>
 </body>
 </html>
+```[cite: 1]
