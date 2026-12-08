@@ -1,34 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><meta name="description" content="LifePilot AI — plan your studies, career and everyday work in one calm workspace."><title>LifePilot AI — Your everyday copilot</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifePilot AI - your personal planning and productivity workspace.">
+<title>LifePilot AI | Your Everyday Copilot</title>
 <style>
-:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#69758b;--line:#e7ebf2;--nav:#101827;--blue:#5267f5;--blue2:#e9edff;--mint:#dff7ef;--shadow:0 12px 35px #19264a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--nav);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#7185ff,#4b5be5);display:grid;place-items:center;font-weight:800;font-size:19px}.brand strong{font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:#aeb8cb;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}.navlabel{color:#7f8ca5;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b8c2d5;padding:11px 12px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:12px;font-size:13px}.nav button.active,.nav button:hover{background:#26334c;color:white}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;background:#1b2940;border:1px solid #2b3a55;border-radius:14px;padding:15px}.sidebottom p{font-size:12px;color:#b9c5d8;margin:5px 0 12px}.sidebottom button{background:#fff;color:#1c2940;border:0;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;width:100%}.main{min-width:0}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.topright{display:flex;align-items:center;gap:12px}.lang,.avatar{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:#39445a}.avatar{border-radius:50%;width:36px;height:36px;padding:0;background:#e9edff;color:#4c5de5;font-weight:800}.content{max-width:1240px;padding:34px 38px 60px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:27px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.h1{font-size:30px;letter-spacing:-1.2px;margin:5px 0}.sub{color:var(--muted);margin:0}.primary{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:700;box-shadow:0 5px 13px #5267f533}.secondary{border:1px solid var(--line);background:white;color:#39445a;border-radius:10px;padding:10px 14px;font-weight:650}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:19px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.statnum{font-size:27px;font-weight:750;letter-spacing:-1px;margin:10px 0 2px}.trend{font-size:11px;color:#198b69}.staticon{width:34px;height:34px;background:#f0f2ff;border-radius:10px;display:grid;place-items:center}.gridmain{display:grid;grid-template-columns:1.45fr 1fr;gap:17px}.cardtitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cardtitle h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.quick{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;text-align:left;transition:.2s}.quick:hover{border-color:#aeb8ff;transform:translateY(-2px)}.quick .qico{font-size:20px}.quick strong{display:block;margin:7px 0 2px;font-size:13px}.quick span{font-size:11px;color:var(--muted)}.taskrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f2f6}.taskrow:last-child{border:0}.taskrow input{accent-color:var(--blue);width:16px;height:16px}.taskrow.done .tasktext{text-decoration:line-through;color:#9aa3b2}.tasktext{font-size:13px;flex:1}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#f0f2ff;color:#5364df}.progress{height:7px;background:#edf0f6;border-radius:10px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--blue);border-radius:10px}.page{display:none}.page.active{display:block}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{font-size:19px;margin:0 0 5px}.panel p{color:var(--muted);font-size:13px;margin:0 0 17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#4a566d}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:#7b8aff;box-shadow:0 0 0 3px #5267f51a}.field textarea{min-height:105px;resize:vertical}.result{white-space:pre-wrap;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:15px;font-size:13px;line-height:1.7}.notice{background:#fff8e8;border:1px solid #f2e4bd;color:#795d1c;border-radius:10px;padding:11px 13px;font-size:12px;margin-top:13px}.listitem{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.listitem:last-child{border:0}.del{border:0;background:transparent;color:#a0a8b6}.pill{font-size:11px;background:#e7f7f0;color:#238264;padding:4px 8px;border-radius:30px}.footer{text-align:center;color:#98a1b1;font-size:11px;padding:25px 0}.mobilemenu{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#172033;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:20;font-size:13px}.empty{color:var(--muted);font-size:13px;padding:18px 0}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;inset:0 auto 0 -260px;width:250px;transition:.25s}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.topbar{padding:0 18px}.content{padding:25px 18px}.stats{grid-template-columns:repeat(2,1fr)}.gridmain{grid-template-columns:1fr}}
-@media(max-width:520px){.welcome{align-items:flex-start;flex-direction:column}.h1{font-size:25px}.stats{gap:9px}.card{padding:14px}.statnum{font-size:23px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.quickgrid{grid-template-columns:1fr 1fr}.topbar{height:65px}.content{padding-top:21px}}
-</style></head>
-<body><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">L</div><div><strong>LifePilot AI</strong><small>Plan with purpose</small></div></div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button><button data-page="study"><span class="ico">▤</span>Study planner</button><button data-page="career"><span class="ico">✧</span>Career planner</button><button data-page="cv"><span class="ico">▧</span>CV builder</button><button data-page="tasks"><span class="ico">✓</span>My tasks</button><button data-page="expenses"><span class="ico">◈</span>Expense tracker</button></nav></div><div><div class="navlabel">ACCOUNT</div><nav class="nav"><button data-page="settings"><span class="ico">⚙</span>Settings</button></nav></div><div class="sidebottom"><strong>Unlock your potential</strong><p>Get more room for your goals with LifePilot Pro.</p><button onclick="toast('Pro plans will be available after payment setup.')">Explore Pro ↗</button></div></aside><main class="main"><header class="topbar"><div class="topright"><button class="secondary mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><span class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></span></div><div class="topright"><button class="lang" id="langBtn" onclick="toggleLang()">বাংলা</button><div class="avatar" title="Your workspace">Y</div></div></header><div class="content">
-<section class="page active" id="page-overview"><div class="welcome"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1 class="h1" id="greeting">Good evening. Make today count.</h1><p class="sub">A clearer plan for your studies, career and everyday life.</p></div><button class="primary" onclick="navigate('tasks')">＋ Add a task</button></div><div class="stats"><div class="card"><div class="stathead">Tasks completed <span class="staticon">✓</span></div><div class="statnum" id="completedStat">0</div><div class="trend">Keep building momentum</div></div><div class="card"><div class="stathead">Open tasks <span class="staticon">◷</span></div><div class="statnum" id="openStat">0</div><div class="muted">Across your workspace</div></div><div class="card"><div class="stathead">Study sessions <span class="staticon">▤</span></div><div class="statnum" id="studyStat">0</div><div class="muted">Plans created</div></div><div class="card"><div class="stathead">Monthly spending <span class="staticon">◈</span></div><div class="statnum" id="expenseStat">৳0</div><div class="muted">Tracked by you</div></div></div><div class="gridmain"><div class="card"><div class="cardtitle"><h3>Quick workspace</h3><span class="muted">Pick up where you left off</span></div><div class="quickgrid"><button class="quick" onclick="navigate('study')"><div class="qico">📚</div><strong>Plan my studies</strong><span>Turn goals into a weekly plan</span></button><button class="quick" onclick="navigate('career')"><div class="qico">🚀</div><strong>Explore my career</strong><span>Build your next-step roadmap</span></button><button class="quick" onclick="navigate('cv')"><div class="qico">📄</div><strong>Create my CV</strong><span>Draft a clean professional CV</span></button><button class="quick" onclick="navigate('expenses')"><div class="qico">💳</div><strong>Track expenses</strong><span>Understand where money goes</span></button></div></div><div class="card"><div class="cardtitle"><h3>Today's focus</h3><span class="tag" id="focusCount">0 tasks</span></div><div id="todayTasks"><div class="empty">Your task list is clear. Add one small goal to get started.</div></div><div class="progress"><span id="taskProgress" style="width:0%"></span></div><div class="muted" style="margin-top:8px" id="progressText">0% completed</div></div></div><div class="footer">LifePilot AI · Your goals, in one place · Your data stays in this browser in this starter version.</div></section>
-<section class="page" id="page-study"><div class="welcome"><div><div class="eyebrow">LEARN WITH INTENTION</div><h1 class="h1">Study planner</h1><p class="sub">Convert a learning goal into a realistic weekly routine.</p></div></div><div class="panel"><h2>Create a study plan</h2><p>Tell us what you want to learn. LifePilot will draft a structured plan you can edit.</p><div class="formgrid"><div class="field"><label>Learning goal</label><input id="studyGoal" placeholder="e.g. Learn Excel and Power BI"/></div><div class="field"><label>Time available per day</label><select id="studyTime"><option>30 minutes</option><option selected>1 hour</option><option>2 hours</option><option>3 hours</option></select></div><div class="field"><label>Current level</label><select id="studyLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div class="field"><label>Target duration</label><select id="studyDuration"><option>2 weeks</option><option selected>4 weeks</option><option>8 weeks</option><option>12 weeks</option></select></div></div><br><button class="primary" onclick="makeStudy()">Generate my study plan ✦</button><div id="studyResult"></div><div class="notice">Starter version: this creates a structured planning draft locally. Connect a verified AI API on the server to enable live AI-generated plans.</div></div><div class="panel"><div class="cardtitle"><h2>Saved study plans</h2><span class="muted">Your plans</span></div><div id="savedStudies" class="empty">No study plans yet.</div></div></section>
-<section class="page" id="page-career"><div class="welcome"><div><div class="eyebrow">DESIGN YOUR NEXT MOVE</div><h1 class="h1">Career planner</h1><p class="sub">Create a practical roadmap from your current position to your target role.</p></div></div><div class="panel"><h2>Build a career roadmap</h2><p>Start with a role you want to work toward.</p><div class="formgrid"><div class="field"><label>Target career</label><input id="careerGoal" placeholder="e.g. Business Data Analyst"/></div><div class="field"><label>Current education / experience</label><input id="careerNow" placeholder="e.g. First-year BBA student"/></div><div class="field"><label>Time horizon</label><select id="careerTime"><option>3 months</option><option selected>6 months</option><option>12 months</option><option>24 months</option></select></div><div class="field"><label>Preferred language</label><select id="careerLanguage"><option>English</option><option>Bangla</option><option>Both</option></select></div></div><br><button class="primary" onclick="makeCareer()">Create career roadmap ✦</button><div id="careerResult"></div><div class="notice">This is an educational planning aid, not a job-placement or professional career guarantee.</div></div></section>
-<section class="page" id="page-cv"><div class="welcome"><div><div class="eyebrow">PUT YOUR BEST FOOT FORWARD</div><h1 class="h1">CV builder</h1><p class="sub">Draft a clear, recruiter-friendly CV summary and experience section.</p></div></div><div class="panel"><h2>Your CV details</h2><p>Enter accurate information. Review everything before sending it to an employer.</p><div class="formgrid"><div class="field"><label>Full name</label><input id="cvName" placeholder="Your name"/></div><div class="field"><label>Target role</label><input id="cvRole" placeholder="e.g. Junior Business Analyst"/></div><div class="field"><label>Email</label><input id="cvEmail" placeholder="you@example.com"/></div><div class="field"><label>Location</label><input id="cvLocation" placeholder="City, Country"/></div><div class="field full"><label>Education</label><textarea id="cvEducation" placeholder="Degree, institution, expected graduation"></textarea></div><div class="field full"><label>Skills</label><textarea id="cvSkills" placeholder="Excel, communication, research..."></textarea></div><div class="field full"><label>Projects / Experience</label><textarea id="cvExperience" placeholder="Describe relevant projects, internships or experience"></textarea></div></div><br><button class="primary" onclick="makeCV()">Create CV draft</button> <button class="secondary" onclick="printCV()">Print / Save PDF</button><div id="cvResult"></div></div></section>
-<section class="page" id="page-tasks"><div class="welcome"><div><div class="eyebrow">SMALL STEPS, REAL PROGRESS</div><h1 class="h1">My tasks</h1><p class="sub">Keep your priorities visible and move them forward.</p></div></div><div class="panel"><h2>Add a task</h2><div class="formgrid"><div class="field"><label>Task name</label><input id="taskInput" placeholder="What needs to get done?"/></div><div class="field"><label>Category</label><select id="taskCategory"><option>Personal</option><option>Study</option><option>Career</option><option>Business</option></select></div></div><br><button class="primary" onclick="addTask()">＋ Add task</button></div><div class="panel"><div class="cardtitle"><h2>Your task list</h2><span class="muted" id="taskTotal">0 items</span></div><div id="allTasks" class="empty">No tasks yet. Add your first task above.</div></div></section>
-<section class="page" id="page-expenses"><div class="welcome"><div><div class="eyebrow">MAKE YOUR MONEY VISIBLE</div><h1 class="h1">Expense tracker</h1><p class="sub">Track personal spending and build better money habits.</p></div></div><div class="panel"><h2>Record an expense</h2><div class="formgrid"><div class="field"><label>Description</label><input id="expenseName" placeholder="e.g. Transport"/></div><div class="field"><label>Amount (BDT)</label><input id="expenseAmount" type="number" min="0" placeholder="250"/></div><div class="field"><label>Category</label><select id="expenseCategory"><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Other</option></select></div><div class="field"><label>Date</label><input id="expenseDate" type="date"/></div></div><br><button class="primary" onclick="addExpense()">＋ Save expense</button></div><div class="panel"><div class="cardtitle"><h2>Spending history</h2><strong id="expenseTotal">৳0</strong></div><div id="expenseList" class="empty">No expenses recorded yet.</div></div></section>
-<section class="page" id="page-settings"><div class="welcome"><div><div class="eyebrow">YOUR ACCOUNT</div><h1 class="h1">Settings</h1><p class="sub">Manage your local workspace preferences.</p></div></div><div class="panel"><h2>Workspace profile</h2><p>This first release stores data in your current browser only.</p><div class="field"><label>Display name</label><input id="profileName" placeholder="Your name"/></div><br><button class="primary" onclick="saveProfile()">Save profile</button><div class="notice">Before public launch, add secure authentication, cloud database, privacy policy, terms, data export/deletion, and server-side AI integration. Do not collect sensitive personal data in this starter build.</div></div><div class="panel"><h2>About LifePilot AI</h2><p>LifePilot AI is an early-stage productivity and planning workspace. This prototype is not yet connected to live AI, payment processing, or cloud accounts.</p><span class="pill">Prototype · Version 0.1</span></div></section>
-</div></main></div><div id="toast" class="toast" hidden></div>
+:root{--bg:#f4f6fb;--white:#fff;--ink:#172033;--muted:#718096;--blue:#5968ed;--nav:#101827;--line:#e7ebf2;--shadow:0 8px 28px #1720330b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--nav);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:41px;height:41px;border-radius:13px;background:linear-gradient(135deg,#8292ff,#4b5be5);display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand strong{font-size:18px}.brand small{display:block;color:#aeb8cb;font-size:10px;letter-spacing:1.8px}
+.navlabel{color:#8290a8;font-size:10px;font-weight:700;letter-spacing:1.6px;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bdc7d8;padding:11px 12px;border-radius:9px;text-align:left;font-size:13px}
+.nav button.active,.nav button:hover{background:#293650;color:#fff}.sidebottom{margin-top:auto;background:#1c2a42;border:1px solid #30405a;border-radius:13px;padding:15px}
+.sidebottom p{font-size:12px;color:#b9c5d8}.sidebottom button{width:100%;border:0;border-radius:8px;padding:9px;font-weight:700}
+.main{min-width:0}.topbar{height:70px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.topbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px}.crumb{font-size:13px;color:var(--muted)}
+.content{max-width:1250px;margin:auto;padding:30px 32px 55px}.page{display:none}.page.active{display:block}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.7px}h1{font-size:29px;letter-spacing:-1px;margin:6px 0}
+h2{font-size:18px;margin:0 0 7px}h3{font-size:15px;margin:0}.sub,.muted{color:var(--muted);font-size:13px}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:700}.secondary{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.statlabel{color:var(--muted);font-size:12px}.statnum{font-size:27px;font-weight:800;margin:9px 0 2px}
+.gridmain{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px;text-align:left}
+.quick:hover{border-color:#8994f5}.quick b{display:block;margin:7px 0 3px}.quick small{color:var(--muted)}
+.panel{margin-bottom:16px;padding:22px}.panel>p{color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#526078}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height:95px;resize:vertical}
+.result{white-space:pre-wrap;background:#f5f7ff;border:1px solid #e3e8ff;padding:15px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.8}
+.taskrow,.listrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.taskrow:last-child,.listrow:last-child{border:0}.taskrow input{width:17px;accent-color:var(--blue)}.tasktext{flex:1}
+.taskrow.done .tasktext{text-decoration:line-through;color:#9ba4b3}
+.tag{font-size:10px;padding:4px 8px;background:#eef0ff;color:#5262d9;border-radius:20px}
+.delete{border:0;background:transparent;color:#c45b68;padding:5px}
+.progress{height:7px;background:#edf0f6;border-radius:9px;margin-top:12px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.notice{background:#fff8e8;border:1px solid #f2e4bd;color:#795d1c;padding:12px;border-radius:9px;font-size:12px;margin-top:14px;line-height:1.6}
+.empty{padding:15px 0;color:var(--muted);font-size:13px}.footer{text-align:center;color:#98a1b1;padding:28px;font-size:11px}
+.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:#fff;padding:12px 16px;border-radius:9px;z-index:20}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:-260px;width:245px;transition:.2s}.sidebar.open{left:0}.topbar{padding:0 15px}.content{padding:22px 16px}.stats{grid-template-columns:repeat(2,1fr)}.gridmain{grid-template-columns:1fr}}
+@media(max-width:520px){h1{font-size:24px}.welcome{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}.quickgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">L</div><div><strong>LifePilot AI</strong><small>PLAN WITH PURPOSE</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+  <button class="active" data-page="overview">⌂ &nbsp; Overview</button>
+  <button data-page="study">▤ &nbsp; Study Planner</button>
+  <button data-page="career">✧ &nbsp; Career Planner</button>
+  <button data-page="cv">▧ &nbsp; CV Builder</button>
+  <button data-page="tasks">✓ &nbsp; My Tasks</button>
+  <button data-page="expenses">◈ &nbsp; Expense Tracker</button>
+ </nav></div>
+ <div><div class="navlabel">ACCOUNT</div><nav class="nav"><button data-page="settings">⚙ &nbsp; Settings</button></nav></div>
+ <div class="sidebottom"><strong>LifePilot Pro ✦</strong><p>More room for your goals. Premium features are coming soon.</p><button onclick="notify('Payment is not connected yet.')">Explore Pro ↗</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><button onclick="toggleMenu()">☰</button> <span class="crumb">Workspace / <b id="crumb">Overview</b></span></div><div><button onclick="toggleLanguage()" id="languageButton">বাংলা</button></div></header>
+<div class="content">
+
+<section class="page active" id="page-overview">
+ <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1 id="greeting">Good day. Make today count.</h1><p class="sub">A clearer plan for your studies, career and everyday life.</p></div><button class="primary" onclick="go('tasks')">＋ Add a task</button></div>
+ <div class="stats">
+  <div class="card"><div class="statlabel">Tasks completed</div><div class="statnum" id="completedStat">0</div><div class="muted">Keep building momentum</div></div>
+  <div class="card"><div class="statlabel">Open tasks</div><div class="statnum" id="openStat">0</div><div class="muted">Across your workspace</div></div>
+  <div class="card"><div class="statlabel">Study plans</div><div class="statnum" id="studyStat">0</div><div class="muted">Plans created</div></div>
+  <div class="card"><div class="statlabel">Total expenses</div><div class="statnum" id="expenseStat">৳0</div><div class="muted">Recorded spending</div></div>
+ </div>
+ <div class="gridmain">
+  <div class="card"><div class="cardhead"><h3>Quick Workspace</h3><span class="muted">Get started</span></div><div class="quickgrid">
+   <button class="quick" onclick="go('study')">📚<b>Plan my studies</b><small>Build a weekly routine</small></button>
+   <button class="quick" onclick="go('career')">🚀<b>Explore my career</b><small>Create a career roadmap</small></button>
+   <button class="quick" onclick="go('cv')">📄<b>Create my CV</b><small>Draft a professional CV</small></button>
+   <button class="quick" onclick="go('expenses')">💳<b>Track expenses</b><small>Understand your spending</small></button>
+  </div></div>
+  <div class="card"><div class="cardhead"><h3>Today's Focus</h3><span class="tag" id="focusCount">0 tasks</span></div><div id="todayTasks" class="muted">No tasks yet.</div><div class="progress"><span id="taskProgress"></span></div><p class="muted" id="progressText">0% completed</p></div>
+ </div>
+ <div class="footer">LifePilot AI · Your goals, in one place.</div>
+</section>
+
+<section class="page" id="page-study">
+ <div class="welcome"><div><div class="eyebrow">LEARN WITH INTENTION</div><h1>Study Planner</h1><p class="sub">Turn your learning goals into a practical routine.</p></div></div>
+ <div class="panel"><h2>Create a study plan</h2><p>Enter your learning goal and preferences.</p>
+  <div class="formgrid">
+   <div class="field"><label>Learning goal</label><input id="studyGoal" placeholder="e.g. Excel and Power BI"></div>
+   <div class="field"><label>Daily study time</label><select id="studyTime"><option>30 minutes</option><option selected>1 hour</option><option>2 hours</option><option>3 hours</option></select></div>
+   <div class="field"><label>Current level</label><select id="studyLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+   <div class="field"><label>Duration</label><select id="studyDuration"><option>2 weeks</option><option selected>4 weeks</option><option>8 weeks</option><option>12 weeks</option></select></div>
+  </div><button class="primary" onclick="makeStudy()">Generate Study Plan ✦</button><div id="studyResult"></div>
+ </div>
+ <div class="panel"><h2>Saved study plans</h2><div id="savedStudies" class="empty">No plans yet.</div></div>
+</section>
+
+<section class="page" id="page-career">
+ <div class="welcome"><div><div class="eyebrow">DESIGN YOUR NEXT MOVE</div><h1>Career Planner</h1><p class="sub">Build a roadmap for your future career.</p></div></div>
+ <div class="panel"><h2>Build your career roadmap</h2><p>Tell us where you want to go.</p>
+  <div class="formgrid">
+   <div class="field"><label>Target career</label><input id="careerGoal" placeholder="Business Data Analyst"></div>
+   <div class="field"><label>Current education / experience</label><input id="careerNow" placeholder="BBA student"></div>
+   <div class="field"><label>Time horizon</label><select id="careerTime"><option>3 months</option><option selected>6 months</option><option>12 months</option><option>24 months</option></select></div>
+   <div class="field"><label>Preferred language</label><select id="careerLanguage"><option>English</option><option>Bangla</option><option>Both</option></select></div>
+  </div><button class="primary" onclick="makeCareer()">Create Career Roadmap ✦</button><div id="careerResult"></div>
+ </div>
+</section>
+
+<section class="page" id="page-cv">
+ <div class="welcome"><div><div class="eyebrow">YOUR PROFESSIONAL PROFILE</div><h1>CV Builder</h1><p class="sub">Create a clean professional CV draft.</p></div></div>
+ <div class="panel"><h2>Your information</h2><p>Use accurate information and review your CV before sharing it.</p>
+  <div class="formgrid">
+   <div class="field"><label>Full name</label><input id="cvName" placeholder="Your name"></div>
+   <div class="field"><label>Target position</label><input id="cvRole" placeholder="Junior Business Analyst"></div>
+   <div class="field"><label>Email</label><input id="cvEmail" type="email" placeholder="you@example.com"></div>
+   <div class="field"><label>Location</label><input id="cvLocation" placeholder="Dhaka, Bangladesh"></div>
+   <div class="field full"><label>Education</label><textarea id="cvEducation" placeholder="Degree, institution, graduation year"></textarea></div>
+   <div class="field full"><label>Skills</label><textarea id="cvSkills" placeholder="Excel, Power BI, SQL, communication"></textarea></div>
+   <div class="field full"><label>Projects / Experience</label><textarea id="cvExperience" placeholder="Your projects or experience"></textarea></div>
+  </div><button class="primary" onclick="makeCV()">Generate CV</button> <button class="secondary" onclick="printCV()">Print / Save PDF</button><div id="cvResult"></div>
+ </div>
+</section>
+
+<section class="page" id="page-tasks">
+ <div class="welcome"><div><div class="eyebrow">SMALL STEPS, REAL PROGRESS</div><h1>My Tasks</h1><p class="sub">Organize your daily priorities.</p></div></div>
+ <div class="panel"><h2>Add a task</h2><div class="formgrid">
+  <div class="field"><label>Task name</label><input id="taskInput" placeholder="What needs to get done?"></div>
+  <div class="field"><label>Category</label><select id="taskCategory"><option>Personal</option><option>Study</option><option>Career</option><option>Business</option></select></div>
+ </div><button class="primary" onclick="addTask()">＋ Add task</button></div>
+ <div class="panel"><div class="cardhead"><h2>Your task list</h2><span class="muted" id="taskTotal">0 items</span></div><div id="allTasks" class="empty">No tasks yet.</div></div>
+</section>
+
+<section class="page" id="page-expenses">
+ <div class="welcome"><div><div class="eyebrow">MAKE YOUR MONEY VISIBLE</div><h1>Expense Tracker</h1><p class="sub">Track your personal spending in Bangladeshi Taka.</p></div></div>
+ <div class="panel"><h2>Record an expense</h2><div class="formgrid">
+  <div class="field"><label>Description</label><input id="expenseName" placeholder="e.g. Transport"></div>
+  <div class="field"><label>Amount (BDT)</label><input id="expenseAmount" type="number" min="1" placeholder="250"></div>
+  <div class="field"><label>Category</label><select id="expenseCategory"><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Other</option></select></div>
+  <div class="field"><label>Date</label><input id="expenseDate" type="date"></div>
+ </div><button class="primary" onclick="addExpense()">＋ Save expense</button></div>
+ <div class="panel"><div class="cardhead"><h2>Spending history</h2><strong id="expenseTotal">৳0</strong></div><div id="expenseList" class="empty">No expenses recorded yet.</div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="welcome"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Settings</h1><p class="sub">Manage your local workspace preferences.</p></div></div>
+ <div class="panel"><h2>Workspace profile</h2><p>This prototype stores information in this browser only.</p>
+  <div class="field"><label>Display name</label><input id="profileName" placeholder="Your name"></div><br><button class="primary" onclick="saveProfile()">Save profile</button>
+  <div class="notice">Cloud sync, secure login, privacy controls and live AI must be connected before public launch. Do not store passwords, bank details or sensitive information here.</div>
+ </div>
+ <div class="panel"><h2>About LifePilot AI</h2><p>LifePilot AI is a productivity and planning prototype. It is not yet connected to live AI, cloud accounts or payment processing.</p><span class="tag">Prototype · Version 1.0</span></div>
+</section>
+</div>
+</main>
+</div>
+<div id="toast" class="toast" hidden></div>
+
 <script>
-const $=id=>document.getElementById(id);const store={get(k,d=[]){try{return JSON.parse(localStorage.getItem('lp_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('lp_'+k,JSON.stringify(v))}};let tasks=store.get('tasks'),studies=store.get('studies'),expenses=store.get('expenses'),lang='en';
-function toast(s){let t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(window._toast);window._toast=setTimeout(()=>t.hidden=true,2600)}
-function navigate(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('crumb').textContent=p[0].toUpperCase()+p.slice(1);$('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
-function render(){let done=tasks.filter(t=>t.done).length,open=tasks.length-done; $('completedStat').textContent=done;$('openStat').textContent=open;$('studyStat').textContent=studies.length;$('expenseStat').textContent='৳'+expenses.reduce((a,e)=>a+e.amount,0).toLocaleString('en-US');$('focusCount').textContent=tasks.length+' tasks';$('taskProgress').style.width=(tasks.length?done/tasks.length*100:0)+'%';$('progressText').textContent=(tasks.length?Math.round(done/tasks.length*100):0)+'% completed';$('todayTasks').innerHTML=tasks.slice(0,4).map(taskHTML).join('')||'<div class="empty">Your task list is clear. Add one small goal to get started.</div>';$('allTasks').innerHTML=tasks.map(taskHTML).join('')||'<div class="empty">No tasks yet. Add your first task above.</div>';$('taskTotal').textContent=tasks.length+' items';$('savedStudies').innerHTML=studies.map(s=>`<div class="listitem"><div><b>${esc(s.goal)}</b><div class="muted">${esc(s.duration)} · ${esc(s.time)}</div></div><span class="pill">Saved</span></div>`).join('')||'No study plans yet.';$('expenseTotal').textContent='৳'+expenses.reduce((a,e)=>a+e.amount,0).toLocaleString('en-US');$('expenseList').innerHTML=expenses.map((e,i)=>`<div class="listitem"><div><b>${esc(e.name)}</b><div class="muted">${esc(e.category)} · ${esc(e.date)}</div></div><div>৳${e.amount.toLocaleString('en-US')} <button class="del" onclick="removeExpense(${i})">✕</button></div></div>`).join('')||'<div class="empty">No expenses recorded yet.</div>'}
-function taskHTML(t){return `<div class="taskrow ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span class="tasktext">${esc(t.text)}</span><span class="tag">${esc(t.category)}</span><button class="del" onclick="removeTask(${t.id})">✕</button></div>`}
-function addTask(){let text=$('taskInput').value.trim();if(!text)return toast('Please enter a task.');tasks.unshift({id:Date.now(),text,category:$('taskCategory').value,done:false});store.set('tasks',tasks);$('taskInput').value='';render();toast('Task added.')};function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);store.set('tasks',tasks);render()}function removeTask(id){tasks=tasks.filter(t=>t.id!==id);store.set('tasks',tasks);render()}
-function makeStudy(){let goal=$('studyGoal').value.trim();if(!goal)return toast('Add a learning goal first.');let time=$('studyTime').value,level=$('studyLevel').value,duration=$('studyDuration').value;let plan=`YOUR ${duration.toUpperCase()} STUDY ROADMAP\nGoal: ${goal}\nLevel: ${level}\nDaily commitment: ${time}\n\nWEEK 1 — FOUNDATIONS\n• Understand the core concepts and vocabulary.\n• Follow one beginner lesson each day.\n• Write short notes after every session.\n\nWEEK 2 — GUIDED PRACTICE\n• Work through beginner exercises.\n• Review mistakes and revisit difficult topics.\n• Complete one small practical task.\n\nWEEK 3 — BUILD & APPLY\n• Create a mini-project using what you learned.\n• Practice without following a tutorial.\n• Ask for feedback from a peer or mentor.\n\nWEEK 4 — REVIEW & SHOWCASE\n• Finish and document your mini-project.\n• Review your progress against the goal.\n• Decide the next learning milestone.\n\nDAILY ROUTINE\n1. 5 min: Review yesterday.\n2. 35–45 min: Focused learning.\n3. 10 min: Practice and summarize.\n\nAdjust this draft to your real schedule. For longer durations, repeat the practice and project cycles with harder material.`;$('studyResult').innerHTML=`<div class="result" id="studyText">${esc(plan)}</div><br><button class="secondary" onclick="copyText('studyText')">Copy plan</button> <button class="secondary" onclick="saveStudy()">Save plan</button>`;window.currentStudy={goal,time,duration,plan}}
-function saveStudy(){if(!window.currentStudy)return;studies.unshift(window.currentStudy);store.set('studies',studies);render();toast('Study plan saved.')}
-function makeCareer(){let role=$('careerGoal').value.trim(),now=$('careerNow').value.trim(),time=$('careerTime').value;if(!role)return toast('Enter your target career.');let s=`CAREER ROADMAP: ${role}\nStarting point: ${now||'To be defined'}\nTime horizon: ${time}\n\nPHASE 1 — UNDERSTAND THE ROLE\n• Review 10 relevant job descriptions.\n• List recurring skills, tools and qualifications.\n• Identify your current strengths and skill gaps.\n\nPHASE 2 — BUILD CORE SKILLS\n• Choose 2–3 high-value skills from real job descriptions.\n• Follow a structured course and practice weekly.\n• Keep a learning log and track progress.\n\nPHASE 3 — PROVE YOUR SKILLS\n• Build 2 practical portfolio projects.\n• Explain the problem, process, tools and outcome.\n• Ask for feedback and improve your work.\n\nPHASE 4 — PREPARE TO APPLY\n• Tailor your CV to each role.\n• Improve interview and communication skills.\n• Connect with professionals and apply consistently.\n\nNEXT 7 DAYS\n1. Save 10 job descriptions.\n2. Identify the top 5 repeated skills.\n3. Choose one skill to start learning.\n4. Set a weekly practice schedule.\n\nThis is a general planning draft. Verify role requirements in your target country and industry.`;$('careerResult').innerHTML=`<div class="result" id="careerText">${esc(s)}</div><br><button class="secondary" onclick="copyText('careerText')">Copy roadmap</button>`}
-function makeCV(){let n=$('cvName').value.trim(),r=$('cvRole').value.trim();if(!n||!r)return toast('Add your name and target role.');let s=`${n.toUpperCase()}\n${r}\n${$('cvLocation').value} · ${$('cvEmail').value}\n\nPROFESSIONAL PROFILE\nMotivated ${r} candidate with an interest in learning, solving problems and contributing to a collaborative team. Adapt this summary to reflect your actual experience and strengths.\n\nEDUCATION\n${$('cvEducation').value||'Add your education details.'}\n\nSKILLS\n${$('cvSkills').value||'Add your relevant skills.'}\n\nPROJECTS & EXPERIENCE\n${$('cvExperience').value||'Add projects, internships or relevant experience.'}\n\nReferences available upon request.`;$('cvResult').innerHTML=`<div class="result" id="cvText">${esc(s)}</div><br><button class="secondary" onclick="copyText('cvText')">Copy CV text</button>`}
-function printCV(){makeCV();if(!$('cvText'))return;let w=window.open('','_blank');if(!w)return toast('Allow pop-ups to print your CV.');w.document.write('<pre style="font:14px/1.6 Arial;white-space:pre-wrap;max-width:760px;margin:50px auto">'+esc($('cvText').textContent)+'</pre>');w.document.close();w.print()}
-function addExpense(){let name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value);if(!name||!amount||amount<0)return toast('Enter a description and valid amount.');expenses.unshift({name,amount,category:$('expenseCategory').value,date:$('expenseDate').value||new Date().toISOString().slice(0,10)});store.set('expenses',expenses);$('expenseName').value='';$('expenseAmount').value='';render();toast('Expense saved.')};function removeExpense(i){expenses.splice(i,1);store.set('expenses',expenses);render()}function saveProfile(){store.set('profile',$('profileName').value.trim());toast('Profile saved in this browser.')};function copyText(id){let s=$(id)?.textContent||'';navigator.clipboard?.writeText(s).then(()=>toast('Copied to clipboard.')).catch(()=>toast('Copy not available in this browser.'))}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toggleLang(){lang=lang==='en'?'bn':'en';$('langBtn').textContent=lang==='en'?'বাংলা':'English';toast(lang==='bn'?'বাংলা ইন্টারফেসের পূর্ণ অনুবাদ পরবর্তী সংস্করণে যুক্ত হবে।':'English interface selected.');}
-$('profileName').value=store.get('profile','');$('expenseDate').value=new Date().toISOString().slice(0,10);let hr=new Date().getHours();$('greeting').textContent=(hr<12?'Good morning.':hr<18?'Good afternoon.':'Good evening.')+' Make today count.';render();
-</script></body></html>
+"use strict";
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("lp_"+key))??fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem("lp_"+key,JSON.stringify(value));
+let tasks=read("tasks",[]),studies=read("studies",[]),expenses=read("expenses",[]),profile=read("profile",{name:""});
+let language=read("language","en"),lastCV="";
+
+function notify(message){
+ const box=$("toast");box.textContent=message;box.hidden=false;
+ clearTimeout(window.lifePilotToast);window.lifePilotToast=setTimeout(()=>box.hidden=true,2600);
+}
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=$("page-"+page);if(target)target.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ $("crumb").textContent=page.charAt(0).toUpperCase()+page.slice(1);
+ $("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button[data-page]").forEach(button=>button.addEventListener("click",()=>go(button.dataset.page)));
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function taskMarkup(task,index){
+ return `<div class="taskrow ${task.done?"done":""}">
+ <input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${index})" aria-label="Complete task">
+ <span class="tasktext">${safe(task.name)}</span><span class="tag">${safe(task.category)}</span>
+ <button class="delete" onclick="deleteTask(${index})" aria-label="Delete task">✕</button></div>`;
+}
+function render(){
+ const done=tasks.filter(t=>t.done).length,open=tasks.length-done;
+ $("completedStat").textContent=done;$("openStat").textContent=open;
+ $("studyStat").textContent=studies.length;
+ const total=expenses.reduce((sum,item)=>sum+Number(item.amount||0),0);
+ $("expenseStat").textContent="৳"+total.toLocaleString("en-BD");
+ $("expenseTotal").textContent="৳"+total.toLocaleString("en-BD");
+ $("focusCount").textContent=tasks.length+" tasks";
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;
+ $("taskProgress").style.width=percent+"%";$("progressText").textContent=percent+"% completed";
+ $("todayTasks").innerHTML=tasks.slice(0,4).map(taskMarkup).join("")||'<div class="empty">Your task list is clear. Add one small goal.</div>';
+ $("allTasks").innerHTML=tasks.map(taskMarkup).join("")||'<div class="empty">No tasks yet. Add your first task above.</div>';
+ $("taskTotal").textContent=tasks.length+" items";
+ $("savedStudies").innerHTML=studies.map((s,i)=>`<div class="listrow"><div style="flex:1"><strong>${safe(s.goal)}</strong><div class="muted">${safe(s.duration)} · ${safe(s.time)} · ${safe(s.level)}</div></div><button class="delete" onclick="deleteStudy(${i})">Delete</button></div>`).join("")||'<div class="empty">No plans yet.</div>';
+ $("expenseList").innerHTML=expenses.map((e,i)=>`<div class="listrow"><div style="flex:1"><strong>${safe(e.name)}</strong><div class="muted">${safe(e.category)} · ${safe(e.date)}</div></div><strong>৳${Number(e.amount).toLocaleString("en-BD")}</strong><button class="delete" onclick="deleteExpense(${i})">✕</button></div>`).join("")||'<div class="empty">No expenses recorded yet.</div>';
+}
+function addTask(){
+ const name=$("taskInput").value.trim();if(!name)return notify("Please enter a task name.");
+ tasks.unshift({name,category:$("taskCategory").value,done:false});
+ save("tasks",tasks);$("taskInput").value="";render();notify("Task added successfully.");
+}
+function toggleTask(index){tasks[index].done=!tasks[index].done;save("tasks",tasks);render()}
+function deleteTask(index){tasks.splice(index,1);save("tasks",tasks);render();notify("Task deleted.")}
+function makeStudy(){
+ const goal=$("studyGoal").value.trim();if(!goal)return notify("Please enter a learning goal.");
+ const plan={goal,time:$("studyTime").value,level:$("studyLevel").value,duration:$("studyDuration").value,date:new Date().toLocaleDateString()};
+ studies.unshift(plan);save("studies",studies);render();
+ const text=`YOUR STUDY ROADMAP\n\nGoal: ${goal}\nLevel: ${plan.level}\nDaily time: ${plan.time}\nDuration: ${plan.duration}\n\nWEEK 1 — Understand the fundamentals and lear
