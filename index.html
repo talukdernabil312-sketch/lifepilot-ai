@@ -164,6 +164,32 @@ input:focus,textarea:focus,select:focus{border-color:#8792f6}textarea{min-height
  </div>
  <div class="panel"><h2>About LifePilot AI</h2><p>LifePilot AI is a productivity and planning prototype. It is not yet connected to live AI, cloud accounts or payment processing.</p><span class="tag">Prototype · Version 1.0</span></div>
 </section>
+ <section class="page" id="page-account">
+ <div class="welcome">
+  <div>
+   <div class="eyebrow">YOUR ACCOUNT</div>
+   <h1>Login / Sign Up</h1>
+   <p class="sub">Access your LifePilot AI workspace.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Create your account</h2>
+  <div class="field">
+   <label>Email address</label>
+   <input type="email" id="authEmail" placeholder="Enter your email">
+  </div>
+  <div class="field">
+   <label>Password</label>
+   <input type="password" id="authPassword" placeholder="At least 6 characters">
+  </div>
+  <br>
+  <button class="primary" onclick="signUp()">Sign Up</button>
+  <button onclick="signIn()">Login</button>
+  <button onclick="signOut()">Logout</button>
+  <p id="authMessage" class="notice">Create an account or login to continue.</p>
+ </div>
+ </section>
 </div>
 </main>
 </div>
@@ -253,6 +279,55 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+  async function signUp() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    message.textContent = data.session
+      ? "Account created successfully!"
+      : "Account created! Please check your email to verify your account.";
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Login successful!";
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Logged out successfully.";
+}
  </script>
 </body>
 </html>
