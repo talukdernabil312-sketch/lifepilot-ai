@@ -220,4 +220,23 @@ function makeStudy(){
  const goal=$("studyGoal").value.trim();if(!goal)return notify("Please enter a learning goal.");
  const plan={goal,time:$("studyTime").value,level:$("studyLevel").value,duration:$("studyDuration").value,date:new Date().toLocaleDateString()};
  studies.unshift(plan);save("studies",studies);render();
- const text=`YOUR STUDY ROADMAP\n\nGoal: ${goal}\nLevel: ${plan.level}\nDaily time: ${plan.time}\nDuration: ${plan.duration}\n\nWEEK 1 — Understand the fundamentals and lear
+
+const text = `YOUR STUDY ROADMAP
+
+Goal: ${goal}
+Level: ${plan.level}
+Daily time: ${plan.time}
+Duration: ${plan.duration}
+
+WEEK 1 — Learn the fundamentals.
+WEEK 2 — Practice with real examples.
+WEEK 3 — Build a small project.
+WEEK 4 — Review and improve your skills.
+
+Stay consistent and track your progress every day.`;
+
+notify("Your study roadmap is ready!");
+ }
+</script>
+</body>
+</html>
